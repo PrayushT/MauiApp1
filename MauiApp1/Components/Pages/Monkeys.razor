@@ -1,0 +1,53 @@
+﻿@page "/monkeys"
+
+<h2>Monkey List</h2>
+
+@if (monkeys.Count == 0)
+{
+    <p>No monkeys found</p>
+}
+else
+{
+    <div style="display:flex; flex-direction:column; gap:20px;">
+        @foreach (var m in monkeys)
+        {
+            <div style="border:1px solid #ccc;
+                                padding:15px;
+                                border-radius:10px;
+                                width:320px;
+                                background:#f7f7f7;">
+
+                <img src="@m["Image"]"
+                     alt="@m["Name"]"
+                     style="width:100%; border-radius:10px;" />
+
+                <h3>@m["Name"]</h3>
+                <p><strong>Location:</strong> @m["Location"]</p>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    List<Dictionary<string, string>> monkeys = new()
+    {
+        new Dictionary<string, string>
+        {
+            {"Name", "Baboon"},
+            {"Location", "Africa & Asia"},
+            {"Image", "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/baboon.jpg"}
+        },
+        new Dictionary<string, string>
+        {
+            {"Name", "Capuchin Monkey"},
+            {"Location", "Central & South America"},
+            {"Image", "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/capuchin.jpg"}
+        },
+        new Dictionary<string, string>
+        {
+            {"Name", "Blue Monkey"},
+            {"Location", "Central and East Africa"},
+            {"Image", "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/bluemonkey.jpg"}
+        }
+    };
+}
